@@ -1,0 +1,47 @@
+# Binarios
+fibnova-api
+genhash
+
+# Dependencias
+node_modules/
+vendor/
+
+# Entornos
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+dist/
+.output/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+go.sum
+
+# Temporary files
+tmp/
+temp/
+*.tmp
