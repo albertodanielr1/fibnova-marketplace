@@ -29,12 +29,14 @@ func main() {
 	productService := services.NewProductService()
 	tenantService := services.NewTenantService()
 	categoryService := services.NewCategoryService()
+	saleService := services.NewSaleService()
 
 	// Inicializar handlers
 	authHandler := handlers.NewAuthHandler(authService)
 	productHandler := handlers.NewProductHandler(productService)
 	tenantHandler := handlers.NewTenantHandler(tenantService)
 	categoryHandler := handlers.NewCategoryHandler(categoryService)
+	saleHandler := handlers.NewSaleHandler(saleService)
 
 	// Configurar Gin
 	if cfg.Environment == "production" {
@@ -103,6 +105,14 @@ func main() {
 			tenants.GET("/:id", tenantHandler.GetByID)
 			tenants.POST("", middleware.RequireRole("admin"), tenantHandler.Create)
 			tenants.PUT("/:id", middleware.RequireRole("admin"), tenantHandler.Update)
+		}
+
+		// Ventas (POS)
+		sales := protected.Group("/sales")
+		{
+			sales.GET("", saleHandler.GetAll)
+			sales.GET("/:id", saleHandler.GetByID)
+			sales.POST("", saleHandler.Create)
 		}
 	}
 

@@ -143,3 +143,42 @@ type Claims struct {
 	Email    string `json:"email"`
 	Role     string `json:"role"`
 }
+
+// Sale representa una venta en el POS
+type Sale struct {
+	ID          uuid.UUID     `json:"id"`
+	TenantID    uuid.UUID     `json:"tenant_id"`
+	TotalAmount float64       `json:"total_amount"`
+	Status      string        `json:"status"`
+	CustomerName string       `json:"customer_name,omitempty"`
+	Items       []SaleItem    `json:"items,omitempty"`
+	CreatedAt   time.Time     `json:"created_at"`
+	UpdatedAt   time.Time     `json:"updated_at"`
+}
+
+// SaleItem representa un item de una venta
+type SaleItem struct {
+	ID        uuid.UUID `json:"id"`
+	SaleID    uuid.UUID `json:"sale_id"`
+	ProductID uuid.UUID `json:"product_id"`
+	Quantity  int       `json:"quantity"`
+	UnitPrice float64  `json:"unit_price"`
+	Subtotal  float64  `json:"subtotal"`
+	CreatedAt time.Time `json:"created_at"`
+}
+
+// SaleInput estructura para crear una venta desde el frontend
+type SaleInput struct {
+	TotalAmount float64          `json:"total_amount"`
+	Status      string           `json:"status"`
+	CustomerName string          `json:"customer_name"`
+	Items       []SaleItemInput  `json:"items"`
+}
+
+// SaleItemInput estructura para los items de la venta
+type SaleItemInput struct {
+	ProductID uuid.UUID `json:"product_id"`
+	Quantity  int       `json:"quantity"`
+	UnitPrice float64  `json:"unit_price"`
+	Subtotal  float64  `json:"subtotal"`
+}

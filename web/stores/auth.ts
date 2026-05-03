@@ -47,6 +47,7 @@ export const useAuthStore = defineStore('auth', {
       this.loading = true
       try {
         const config = useRuntimeConfig()
+        
         const response = await $fetch<{ token: string; user: User }>(
           `${config.public.apiBase}/api/auth/login`,
           {
